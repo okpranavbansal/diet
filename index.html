@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fat-Loss + Stamina Thali</title>
+<meta name="description" content="Vegetarian, soy-free, egg-free fat-loss chart with stamina, endurance and metabolic balance.">
+<meta name="theme-color" content="#E3A438">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fat-Loss Thali">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #2A2118;
+    --bg-2: #362A1E;
+    --plate: #F6F0E4;
+    --plate-2: #FFFDF8;
+    --ink: #2A2118;
+    --ink-soft: #6B5D4D;
+    --turmeric: #E3A438;
+    --curry: #5C6B3F;
+    --curry-dark: #43502D;
+    --maroon: #8A2E38;
+    --maroon-soft: #F0DCDD;
+    --sage: #EAF0DE;
+    --sage-ink: #3F5B2E;
+    --steel: #B8BEC2;
+    --amber-soft: #FBEAC9;
+    --amber-ink: #8A5A12;
+    --line: #E3D9C6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--bg);
+    background-image: radial-gradient(circle at 15% 5%, rgba(227,164,56,0.10), transparent 40%),
+                       radial-gradient(circle at 85% 95%, rgba(92,107,63,0.14), transparent 45%);
+    font-family:'Inter', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding: 0 0 60px 0;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding: 28px 18px 0 18px;}
+
+  header.top{ text-align:left; margin-bottom:22px; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color: var(--turmeric); font-weight:600; margin-bottom:8px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: clamp(28px, 7vw, 38px);
+    line-height:1.08;
+    color: var(--plate-2);
+    margin: 0 0 10px 0;
+  }
+  .sub{ color: #CFC6B4; font-size:15px; line-height:1.55; max-width:58ch; }
+
+  .card{
+    background: var(--plate);
+    border-radius: 18px;
+    padding: 20px 20px 22px 20px;
+    margin-bottom:16px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04) inset, 0 12px 24px -18px rgba(0,0,0,0.6);
+  }
+  .card h2{
+    font-family:'Fraunces', serif;
+    font-size:20px; font-weight:600; margin:0 0 4px 0;
+  }
+  .card .desc{ color: var(--ink-soft); font-size:13.5px; margin-bottom:16px; line-height:1.5;}
+
+  .numgrid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
+  .numcell{
+    background: var(--plate-2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+  }
+  .numcell .label{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); font-weight:600;}
+  .numcell .value{ font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600; margin-top:3px; color:var(--ink);}
+  .numcell .tag{ font-size:11.5px; color:var(--maroon); margin-top:2px; font-weight:600;}
+  .numcell.accent{ background: linear-gradient(135deg, #FBEFD8, #F6E4C2); border-color:#E9D3A4;}
+
+  .microgrid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-top:12px; }
+  .microcell{
+    background: var(--amber-soft); border:1px solid #EAD9A8; border-radius:10px;
+    padding:9px 8px; text-align:center;
+  }
+  .microcell .m-label{ font-size:10.5px; font-weight:700; color:var(--amber-ink); text-transform:uppercase; letter-spacing:0.03em;}
+  .microcell .m-val{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink); margin-top:2px;}
+
+  .note{
+    font-size:13px; color:var(--ink-soft); line-height:1.6; margin-top:14px;
+    padding-top:14px; border-top:1px dashed var(--line);
+  }
+  .note b{ color:var(--ink); }
+
+  .check{
+    display:flex; gap:12px; padding:13px 0; border-top:1px solid var(--line);
+  }
+  .check:first-of-type{ border-top:none; padding-top:2px; }
+  .check .icon{
+    flex:0 0 34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:15px; font-weight:700; font-family:'IBM Plex Mono', monospace;
+  }
+  .check.changed .icon{ background:var(--maroon-soft); color:var(--maroon); }
+  .check.kept .icon{ background:var(--sage); color:var(--sage-ink); }
+  .check.warn .icon{ background:var(--amber-soft); color:var(--amber-ink); }
+  .check .body{ flex:1; }
+  .check .title{ font-weight:600; font-size:14.5px; margin-bottom:3px; }
+  .check .verdict{
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:0.05em; font-weight:700;
+    padding:2px 7px; border-radius:5px; margin-bottom:6px;
+  }
+  .check.changed .verdict{ background:var(--maroon); color:#fff; }
+  .check.kept .verdict{ background:var(--sage-ink); color:#fff; }
+  .check.warn .verdict{ background:var(--amber-ink); color:#fff; }
+  .check .text{ font-size:13.5px; line-height:1.55; color:var(--ink); }
+
+  .thali-row{
+    display:flex; gap:10px; overflow-x:auto; padding: 4px 2px 14px 2px;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .thali-row::-webkit-scrollbar{ display:none; }
+  .katori{
+    flex: 0 0 auto;
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    background: linear-gradient(160deg, #D8DCDE, #AEB4B8);
+    border: 2px solid #93999D;
+    color:#3A3A3A; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:11px;
+    cursor:pointer;
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.18), 0 2px 4px rgba(0,0,0,0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .katori span.d{font-size:13px;}
+  .katori:hover{ transform: translateY(-2px); }
+  .katori.active{
+    background: linear-gradient(160deg, var(--turmeric), #C97F1E);
+    border-color:#B77619;
+    color:#3A2705;
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.25), 0 4px 10px rgba(227,164,56,0.4);
+  }
+
+  .day-theme{ font-family:'Fraunces', serif; font-weight:600; font-size:19px; margin-bottom:2px; }
+  .day-total{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--maroon); font-weight:600; margin-bottom:6px;
+  }
+  .day-swap{
+    font-size:12px; color:var(--sage-ink); background:var(--sage); display:inline-block;
+    padding:3px 9px; border-radius:20px; margin-bottom:14px; font-weight:600;
+  }
+
+  .meal{
+    display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--line);
+  }
+  .meal:first-of-type{ border-top:none; }
+  .meal .time{
+    flex:0 0 84px; font-size:11px; text-transform:uppercase; letter-spacing:0.04em;
+    color:var(--ink-soft); font-weight:700; padding-top:2px;
+  }
+  .meal .content{ flex:1; }
+  .meal .food{ font-size:14.5px; line-height:1.45; color:var(--ink); }
+  .meal .chips{ margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600;
+    padding:3px 8px; border-radius:20px;
+  }
+  .chip.protein{ background: var(--maroon-soft); color: var(--maroon); }
+  .chip.kcal{ background:#EDEAE0; color:var(--ink-soft); }
+
+  ul.rules{ margin:0; padding-left:18px; }
+  ul.rules li{ margin-bottom:10px; font-size:14px; line-height:1.55; }
+  ul.rules li b{ color:var(--maroon); }
+  ul.rules li.sub-rule{ font-size:12.5px; color:var(--ink-soft); list-style:none; margin:-4px 0 10px -18px; padding-left:18px; }
+
+  table.protein-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.protein-table th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.05em;
+    color:var(--ink-soft); padding:6px 8px; border-bottom:2px solid var(--line);
+  }
+  table.protein-table td{ padding:8px; border-bottom:1px solid var(--line); }
+  table.protein-table td.g{ font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--curry-dark); white-space:nowrap; }
+  table.protein-table tr.dropped td{ color:#B0A48F; }
+  table.protein-table tr.dropped td.g{ color:#B0A48F; text-decoration:line-through; }
+
+  .topper-grid{ display:grid; grid-template-columns:1fr; gap:10px; }
+  .topper{
+    background:var(--plate-2); border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+  }
+  .topper .t-name{ font-size:14px; font-weight:600; }
+  .topper .t-desc{ font-size:12.5px; color:var(--ink-soft); margin-top:2px; }
+  .topper .t-g{ font-family:'IBM Plex Mono', monospace; font-weight:700; color:var(--maroon); font-size:15px; white-space:nowrap; }
+
+  .disclaimer{
+    color:#B9AF9C; font-size:12px; line-height:1.6; text-align:center; margin-top:26px; padding:0 10px;
+  }
+  .footer-tag{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size:11px; color:#8A7C64; margin-top:8px; letter-spacing:0.05em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Vegetarian &middot; Soy-Free &middot; Egg-Free &middot; North India</div>
+    <h1>Fat-Loss + Stamina Thali</h1>
+    <div class="sub">Rebuilt for four goals at once: fat loss, stamina, cardiorespiratory endurance and endocrine balance &mdash; using 100% whole food, no supplements, no eggs, no soy. Cross-checked against clinical nutrition research and the Ayurvedic guidance you follow.</div>
+  </header>
+
+  <div class="card">
+    <h2>Your Numbers</h2>
+    <div class="desc">Desk-job baseline &middot; structured whole-food deficit. Recalculate every 4-6 weeks as body composition changes.</div>
+    <div class="numgrid">
+      <div class="numcell"><div class="label">Focus</div><div class="value">Whole Food</div><div class="tag">Soy-free &amp; egg-free</div></div>
+      <div class="numcell"><div class="label">BMR</div><div class="value">~1,965</div><div class="tag">kcal, resting</div></div>
+      <div class="numcell"><div class="label">Maintenance</div><div class="value">2,360&ndash;2,700</div><div class="tag">sedentary &rarr; walking daily</div></div>
+      <div class="numcell accent"><div class="label">Calorie Target</div><div class="value">1,800&ndash;1,950</div><div class="tag">~450&ndash;800 deficit</div></div>
+      <div class="numcell accent"><div class="label">Protein Target</div><div class="value">90&ndash;105g</div><div class="tag">~0.9&ndash;1.05 g/kg, food-only</div></div>
+      <div class="numcell"><div class="label">Honest Pace</div><div class="value">0.4&ndash;0.7</div><div class="tag">kg/week (by activity)</div></div>
+    </div>
+    <div class="microgrid">
+      <div class="microcell"><div class="m-label">Omega-3 ALA</div><div class="m-val">flax + walnuts daily</div></div>
+      <div class="microcell"><div class="m-label">Magnesium</div><div class="m-val">seeds + greens</div></div>
+      <div class="microcell"><div class="m-label">Zinc</div><div class="m-val">pumpkin + sesame</div></div>
+      <div class="microcell"><div class="m-label">Iron + Vit C</div><div class="m-val">greens + amla/lemon</div></div>
+      <div class="microcell"><div class="m-label">Vitamin D</div><div class="m-val">10&ndash;15 min sun/day</div></div>
+      <div class="microcell"><div class="m-label">Vitamin B12</div><div class="m-val">dairy &mdash; get tested</div></div>
+    </div>
+    <div class="note">
+      <b>The maintenance number is a range on purpose.</b> Maintenance scales with daily activity and non-exercise movement. At 1,800&ndash;1,950 kcal that's only a <b>~450 kcal (~0.4 kg/week) deficit if you stay sedentary</b>, widening to <b>~750&ndash;800 (~0.7 kg/week) once daily walking is in</b>. Don't cut calories further to force faster loss &mdash; too aggressive a deficit lowers metabolic drive and stamina, which defeats the point.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Will This Actually Boost Stamina, Metabolic Health &amp; Recovery?</h2>
+    <div class="desc">The honest answer, not the optimistic one.</div>
+
+    <div class="check kept">
+      <div class="icon">1</div>
+      <div class="body">
+        <div class="verdict">Biggest Lever</div>
+        <div class="title">Your weight loss is the engine &mdash; food is the multiplier</div>
+        <div class="text">Visceral adiposity drives systemic low-grade inflammation and endocrine sluggishness; steady 5&ndash;10% body-composition improvement measurably upgrades cardiorespiratory endurance and metabolic efficiency. Obesity also directly worsens respiratory comfort control, and losing weight measurably improves it (Nutrients systematic review, 2020). This fat-loss chart <i>is</i> the stamina, endurance and metabolic plan.</div>
+      </div>
+    </div>
+    <div class="check kept">
+      <div class="icon">2</div>
+      <div class="body">
+        <div class="verdict">Real, But Modest</div>
+        <div class="title">Food levers add a genuine but modest boost on top</div>
+        <div class="text">Nitrate-rich veg improve oxygen delivery, antioxidants support lung function, and correcting zinc/magnesium/iron deficiencies (common in vegetarians) supports vitality and energy &mdash; but only if you were actually short on them. None of this replaces training or sleep.</div>
+      </div>
+    </div>
+    <div class="check warn">
+      <div class="icon">3</div>
+      <div class="body">
+        <div class="verdict">Don't Skip</div>
+        <div class="title">"A lot" of stamina + vitality needs training and sleep, not just food</div>
+        <div class="text">Aerobic exercise builds stamina and lung capacity directly. Resistance training is the strongest non-weight-loss lever for lean mass and metabolic drive. 7-8 hours of sleep matters as much as any food choice. Diet without these three will underperform this chart's potential.</div>
+      </div>
+    </div>
+    <div class="check warn">
+      <div class="icon">4</div>
+      <div class="body">
+        <div class="verdict">Not A Substitute</div>
+        <div class="title">This is nutritional support, not medical treatment</div>
+        <div class="text">Everything here supports energy, digestion and recovery through whole foods. It is not a medical treatment.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What I Added, and Why</h2>
+    <div class="desc">Every new lever, the mechanism, and the food source &mdash; all vegetarian, soy-free, egg-free, food-only.</div>
+
+    <div class="check kept">
+      <div class="icon">&#8599;</div>
+      <div class="body">
+        <div class="verdict">Stamina</div>
+        <div class="title">Nitrate-rich greens &amp; beetroot</div>
+        <div class="text">Dietary nitrate becomes nitric oxide, which improves oxygen delivery and lowers the oxygen cost of effort &mdash; benefits are strongest in recreationally active people, not elite athletes (JISSN meta-analysis). Beetroot, boiled palak/methi, coriander, arugula. Kept moderate &mdash; see cautions on oxalates.</div>
+      </div>
+    </div>
+    <div class="check kept">
+      <div class="icon">&#8599;</div>
+      <div class="body">
+        <div class="verdict">Lungs</div>
+        <div class="title">Antioxidants: vitamin C, E, carotenoids</div>
+        <div class="text">Fruit/veg-rich eating is repeatedly linked to better respiratory comfort and recovery; low-antioxidant diets under-support endurance (Diet &amp; Respiratory comfort review, 2023). Amla, guava, orange, bell pepper, carrot &mdash; fresh, not dried.</div>
+      </div>
+    </div>
+    <div class="check kept">
+      <div class="icon">&#8599;</div>
+      <div class="body">
+        <div class="verdict">Lungs</div>
+        <div class="title">Omega-3 ALA, with an honest limit</div>
+        <div class="text">Ground flaxseed, walnuts and a little chia give ALA, which has direct anti-inflammatory value &mdash; but converts poorly to the EPA/DHA forms most studied for respiratory comfort (~5-15% to EPA, under 5% to DHA). The bigger lever: cutting refined sunflower/soybean/corn oil in favour of mustard oil, which improves the conversion you do get. Algae-oil DHA is the only vegetarian way to raise EPA/DHA directly &mdash; optional, since you've chosen food-only.</div>
+      </div>
+    </div>
+    <div class="check kept">
+      <div class="icon">&#8599;</div>
+      <div class="body">
+        <div class="verdict">T + Lungs</div>
+        <div class="title">Magnesium</div>
+        <div class="text">Supports neuromuscular recovery, deep sleep quality and smooth-muscle relaxation. Pumpkin seeds, whole grains, nuts, greens.</div>
+      </div>
+    </div>
+    <div class="check kept">
+      <div class="icon">&#8599;</div>
+      <div class="body">
+        <div class="verdict">Vitality &amp; Drive</div>
+        <div class="title">Zinc &mdash; vegetarians are the at-risk group</div>
+        <div class="text">Plant phytates block zinc absorption, so a veg diet needs deliberate zinc sources. Correcting a real deficiency helps metabolic drive; more zinc on top of an adequate level does nothing. Pumpkin/sesame seeds, cashews, chana, whole grains.</div>
+      </div>
+    </div>
+    <div class="check kept">
+      <div class="icon">&#8599;</div>
+      <div class="body">
+        <div class="verdict">Stamina</div>
+        <div class="title">Iron paired with vitamin C</div>
+        <div class="text">Vegetarian (non-heme) iron from greens and dal is poorly absorbed alone &mdash; pairing with lemon/amla/citrus meaningfully improves uptake. Low iron shows up directly as low stamina.</div>
+      </div>
+    </div>
+    <div class="check kept">
+      <div class="icon">&#8599;</div>
+      <div class="body">
+        <div class="verdict">Lungs + T</div>
+        <div class="title">Vitamin D &mdash; sun first, food second</div>
+        <div class="text">Adequate vitamin D is linked to better lung function, fewer attacks, and improved metabolic recovery once corrected. Hard to get from food alone without supplements &mdash; 10-15 minutes of midday sun plus sun-exposed mushrooms and fortified milk is the food-only play. Worth testing.</div>
+      </div>
+    </div>
+    <div class="check kept">
+      <div class="icon">&#8599;</div>
+      <div class="body">
+        <div class="verdict">Vitality &amp; Drive</div>
+        <div class="title">Fat stays adequate, not ultra-low</div>
+        <div class="text">Very low-fat diets are linked to lower metabolic drive. Nuts, seeds, mustard oil and moderate ghee/dairy fat stay inside the calorie budget rather than being stripped out.</div>
+      </div>
+    </div>
+    <div class="check warn">
+      <div class="icon">&#8942;</div>
+      <div class="body">
+        <div class="verdict">Optional</div>
+        <div class="title">Caffeine &mdash; double-edged, your call</div>
+        <div class="text">A mild bronchodilator that can slightly ease airways for a few hours &mdash; though sensitive stomachs should space it away from meals. Tulsi/ginger/green tea is the default; a small morning chai/coffee before a walk is fine only if it doesn't trigger acidity for you.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What Could Be Wrong For You</h2>
+    <div class="desc">Practical tolerance notes for whole-food vegetarian high-protein eating.</div>
+
+    <div class="check warn">
+      <div class="icon">!</div>
+      <div class="body">
+        <div class="verdict">Biggest Hidden Trigger</div>
+        <div class="title">Finish dinner 2&ndash;3 hours before lying down</div>
+        <div class="text">Late heavy meals disrupt sleep quality and nighttime digestion. That is why this chart uses <b>small meals, nothing deep-fried or very fatty/spicy, dinner finished 2-3 hours before lying down</b>, and a <b>small, early bedtime milk</b> (drop it if you get night-time acidity). Don't lie down right after eating. If reflux flares, ease off citrus/tomato/onion/garlic/caffeine/mint. Weight loss resolves reflux, respiratory comfort, and sleep issues together &mdash; one more reason it's the #1 lever.</div>
+      </div>
+    </div>
+    <div class="check warn">
+      <div class="icon">!</div>
+      <div class="body">
+        <div class="verdict">Proven Trigger</div>
+        <div class="title">Watch added sulfites in dried fruit and pickles</div>
+        <div class="text">Sulfites in processed foods can trigger sensitivity in some people. Sources: dried fruit (raisins, dried apricots), achaar/pickles, packaged &amp; bottled juices, soft drinks, packaged chips/biscuits/namkeen. This chart uses fresh fruit and freshly cooked food instead &mdash; which also happens to cut sodium and calories.</div>
+      </div>
+    </div>
+    <div class="check warn">
+      <div class="icon">!</div>
+      <div class="body">
+        <div class="verdict">Watch</div>
+        <div class="title">Keep peanuts moderate</div>
+        <div class="text">Peanuts are calorie-dense and a common mild sensitizer; this plan diversifies snacks &mdash; this one diversifies to roasted chana, makhana, and pumpkin/sesame seeds, with peanuts kept light and only if you already tolerate them well.</div>
+      </div>
+    </div>
+    <div class="check warn">
+      <div class="icon">!</div>
+      <div class="body">
+        <div class="verdict">Kidney-Stone Caution</div>
+        <div class="title">Beetroot &amp; spinach are high-oxalate foods</div>
+        <div class="text">Both are top sources of oxalate, relevant if you have any kidney-stone history. Mitigated here: your dairy-rich diet binds oxalate, spinach is boiled with the water discarded, beet stays moderate (no daily raw-green juicing), and low-oxalate nitrate sources (arugula, methi, coriander) rotate in. Flag it to me if you have a stone history &mdash; the plan would change.</div>
+      </div>
+    </div>
+    <div class="check warn">
+      <div class="icon">!</div>
+      <div class="body">
+        <div class="verdict">Don't Do This</div>
+        <div class="title">Don't crash-diet to go faster</div>
+        <div class="text">Too aggressive a deficit or stripping out fat entirely can lower energy and stamina &mdash; the opposite of the goal. The moderate deficit above, with adequate protein and fat, is the correct dose. Faster isn't better here.</div>
+      </div>
+    </div>
+    <div class="check kept">
+      <div class="icon">i</div>
+      <div class="body">
+        <div class="verdict">Reminder</div>
+        <div class="title">Food is a daily foundation, not a prescription</div>
+        <div class="text">Every point above complements sound training, sleep and medical care.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>7-Day Meal Rotation</h2>
+    <div class="desc">Small, non-fried meals (reflux-smart) &middot; hing+cumin+ginger in every legume dish &middot; curd by day, chaas by night &middot; milk never with fruit &middot; mustard oil over refined oils. Tap a day.</div>
+    <div class="thali-row" id="dayTabs">
+      <div class="katori active" data-day="1">Day<span class="d">1</span></div>
+      <div class="katori" data-day="2">Day<span class="d">2</span></div>
+      <div class="katori" data-day="3">Day<span class="d">3</span></div>
+      <div class="katori" data-day="4">Day<span class="d">4</span></div>
+      <div class="katori" data-day="5">Day<span class="d">5</span></div>
+      <div class="katori" data-day="6">Day<span class="d">6</span></div>
+      <div class="katori" data-day="7">Day<span class="d">7</span></div>
+    </div>
+
+    <div id="dayContent"></div>
+  </div>
+
+  <div class="card">
+    <h2>Ground Rules</h2>
+    <div class="desc">Updated for endurance, metabolic health and steady fat loss.</div>
+    <ul class="rules">
+      <li><b>Walk briskly, daily.</b> Builds stamina, lung capacity and the calorie deficit that drives everything else.</li>
+      <li class="sub-rule">Respiratory comfort-aware: warm up first, use your prescribed reliever prescribed care ~15 min before if your doctor has advised it, build intensity gradually, and avoid cold/dry or high-AQI outdoor air &mdash; walk indoors on Haryana/NCR smog days.</li>
+      <li><b>Practice breathing work daily.</b> 5-10 minutes of anulom-vilom or slow diaphragmatic breathing is a genuine daily airway lever, not just a wellness habit.</li>
+      <li><b>Resistance train 2-3x/week.</b> The strongest non-weight-loss lever for lean mass and drive and the only way to protect muscle while eating at a deficit.</li>
+      <li><b>Sleep 7-8 hours.</b> Endocrine health, appetite control and recovery all depend on it as much as any meal choice.</li>
+      <li><b>Get 10-15 minutes of midday sun.</b> Your most realistic food-free vitamin D source.</li>
+      <li><b>Reflux rules:</b> small meals, nothing deep-fried or very fatty/spicy, dinner finished 2-3 hours before lying down, don't lie down right after eating.</li>
+      <li><b>Cut portions, not curries.</b> Reduce roti/rice quantity before touching the dal or sabzi.</li>
+      <li><b>Cook every legume with hing, cumin, and ginger.</b> Measurably reduces the bloating legumes are prone to causing.</li>
+      <li><b>Curd by day, buttermilk by night.</b> Have curd at breakfast/lunch when digestion is strongest; switch to chaas in the evening.</li>
+      <li><b>Milk stays away from fruit.</b> Pair milk with turmeric or nuts only.</li>
+      <li><b>Sprouts warm, not raw.</b> A quick steam with cumin and turmeric &mdash; better digestion, lower food-safety risk.</li>
+      <li><b>Avoid sulfite-heavy and packaged foods.</b> Dried fruit, achaar/pickles, packaged juices, chips and namkeen &mdash; fresh and freshly cooked instead.</li>
+      <li><b>Use mustard oil over refined sunflower/soybean/corn oil.</b> Improves your (limited) omega-3 conversion and cuts oil at ~3-4 tsp/day total.</li>
+      <li><b>Water: 3-3.5 L/day.</b> Jeera or ajwain water in the morning is a genuinely useful digestion aid.</li>
+      <li><b>Get bloodwork done: B12, vitamin D, thyroid (TSH), iron, fasting sugar.</b> This is the one thing that can quietly cap stamina no matter how good the food is &mdash; especially B12 on an egg-free, food-only vegetarian diet.</li>
+      <li><b>Recalculate every 4-6 weeks.</b> Your BMR drops as your weight drops &mdash; come back and re-run the numbers.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Protein, Without Soy Or Eggs</h2>
+    <div class="desc">Your natural, dairy-forward protein toolkit.</div>
+    <table class="protein-table">
+      <tr><th>Food</th><th>Protein</th><th>Note</th></tr>
+      <tr><td>Paneer (low-fat)</td><td class="g">~18-20g/100g</td><td>Near-complete protein; your main workhorse</td></tr>
+      <tr><td>Roasted chana (bhuna chana)</td><td class="g">~20g/100g</td><td>Best pocket snack &mdash; cheaper than any protein bar, replaces peanut-heavy snacking</td></tr>
+      <tr><td>Besan (chickpea flour)</td><td class="g">~22g/100g</td><td>Cheelas/kadhi &mdash; an underused protein source</td></tr>
+      <tr><td>Rajma / black chana / chole (cooked)</td><td class="g">~14-15g/cup</td><td>Always with hing + cumin + ginger for easy digestion</td></tr>
+      <tr><td>Moong dal (cooked)</td><td class="g">~10-12g/cup</td><td>Best digestibility of all dals</td></tr>
+      <tr><td>Curd (daytime) / buttermilk (evening)</td><td class="g">~5-8g/100g</td><td>Curd at breakfast/lunch, chaas at night</td></tr>
+      <tr><td>Milk (toned)</td><td class="g">~7g/cup</td><td>Pair with turmeric or nuts, never fruit</td></tr>
+      <tr><td>Pumpkin seeds</td><td class="g">~19g/100g</td><td>Zinc + magnesium; sprinkle on curd, daliya, poha</td></tr>
+      <tr><td>Sesame seeds (til)</td><td class="g">~18g/100g</td><td>Zinc + calcium; classical Ayurvedic winter food too</td></tr>
+      <tr><td>Peanuts</td><td class="g">~26g/100g</td><td>Cheap, but kept light &mdash; calorie-dense; use moderately if well-tolerated</td></tr>
+      <tr class="dropped"><td>Eggs</td><td class="g">~13g/100g</td><td>Not used &mdash; your choice, unrelated to nutrition</td></tr>
+      <tr class="dropped"><td>Soya chunks / tofu</td><td class="g">~52g / ~10-12g per 100g</td><td>Not used &mdash; your Ayurvedic doctor's guidance</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Optional Toppers &mdash; Food-Only, No Supplements</h2>
+    <div class="desc">If you want to push past 105g/day protein, add one of these on top of any day above. No whey, no powders &mdash; food only, per your choice.</div>
+    <div class="topper-grid">
+      <div class="topper"><div><div class="t-name">Extra 100g paneer</div><div class="t-desc">Added to any curry or eaten grilled as a snack</div></div><div class="t-g">+18-20g</div></div>
+      <div class="topper"><div><div class="t-name">Hung curd (Greek-style) bowl</div><div class="t-desc">150g, plain, strained at home &mdash; an extra daytime snack</div></div><div class="t-g">+15g</div></div>
+      <div class="topper"><div><div class="t-name">Sattu drink</div><div class="t-desc">30g roasted chana sattu in water with lemon + roasted cumin</div></div><div class="t-g">+7g</div></div>
+      <div class="topper"><div><div class="t-name">Mixed seed sprinkle</div><div class="t-desc">Pumpkin + sesame + ground flax, 20g on curd or daliya</div></div><div class="t-g">+8-10g</div></div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    This blends clinical nutrition research with the Ayurvedic guidance you follow &mdash; 100% vegetarian, egg-free, soy-free, food-only, no supplements. It is a general educational nutrition template, not personalized medical advice; get periodic lab work and medical guidance before major training or diet shifts. Come back every 4-6 weeks to recalculate as your weight drops.
+  </div>
+  <div class="footer-tag">90-105g protein &middot; 1,800-1,950 kcal &middot; soy-free &middot; egg-free &middot; food-only &middot; 7-day rotation</div>
+
+</div>
+
+<script>
+const days = {
+  1: {
+    theme: "Day 1 &mdash; Paneer, Rajma &amp; Amla",
+    total: "~105g protein &middot; ~1,860 kcal",
+    swap: "Iron + vitamin C + boiled greens (oxalate-smart)",
+    meals: [
+      ["Breakfast","Paneer-stuffed multigrain paratha \u00d72 (100g paneer, dry-roasted, \u00bd tsp mustard oil) + curd with 1 tsp ground flaxseed + fresh amla","27g","440 kcal"],
+      ["Mid-Morning","Roasted chana (25g) + fresh guava + 5 soaked almonds","10g","270 kcal"],
+      ["Lunch","2 multigrain roti + rajma curry (1.5 cup, hing+cumin+ginger) + boiled palak-methi (water discarded) + cucumber-tomato-lemon salad","26g","490 kcal"],
+      ["Evening","Warm steamed moong sprouts (1 cup, cumin-turmeric) + roasted makhana (20g) + chaas","13g","220 kcal"],
+      ["Dinner","Paneer bhurji (100g, mustard oil, onion-capsicum-tomato) + 1 roti + saut\u00e9ed lauki-methi","24g","340 kcal"],
+      ["Bedtime","Small warm turmeric milk (150ml, ~8:30pm)","5g","100 kcal"]
+    ]
+  },
+  2: {
+    theme: "Day 2 &mdash; Beetroot, Chana &amp; Seeds",
+    total: "~96g protein &middot; ~1,825 kcal",
+    swap: "Nitrate/stamina day &mdash; peanuts swapped for seeds",
+    meals: [
+      ["Breakfast","Moong dal chilla \u00d72 (70g batter) with grated carrot, mint-coriander chutney + curd","24g","380 kcal"],
+      ["Mid-Morning","Small beet-carrot salad (lemon, roasted cumin) &mdash; have ~2-3h before your walk + 5 walnut halves","10g","260 kcal"],
+      ["Lunch","2 roti + chana masala (1.5 cup, hing+cumin+ginger) + moong dal (\u00be cup, 1 tsp ghee) + cucumber salad","28g","575 kcal"],
+      ["Evening","Chaas + pumpkin-sesame seed mix (20g)","8g","190 kcal"],
+      ["Dinner","Paneer bhurji (90g, mustard oil) + 1 roti + mixed veg sabzi","21g","320 kcal"],
+      ["Bedtime","Small warm turmeric milk (150ml)","5g","100 kcal"]
+    ]
+  },
+  3: {
+    theme: "Day 3 &mdash; South Indian &amp; Grilled Paneer",
+    total: "~92g protein &middot; ~1,820 kcal",
+    swap: "Antioxidant day &mdash; grilled not fried, peanut chutney reduced",
+    meals: [
+      ["Breakfast","Idli (4) + sambar (1 cup, hing+cumin+ginger) + fresh tomato chutney + curd","20g","420 kcal"],
+      ["Mid-Morning","Roasted chana (25g) + orange + 5 walnut halves","11g","280 kcal"],
+      ["Lunch","2 roti + chana masala (1.5 cup, hing+cumin+ginger) + bell pepper-carrot salad with pumpkin seed sprinkle","24g","480 kcal"],
+      ["Evening","Chaas + roasted makhana (20g)","6g","170 kcal"],
+      ["Dinner","Paneer tikka, grilled not fried (100g) + 1 roti + salad","26g","370 kcal"],
+      ["Bedtime","Small warm turmeric milk (150ml)","5g","100 kcal"]
+    ]
+  },
+  4: {
+    theme: "Day 4 &mdash; Chole, Quinoa &amp; Mushroom",
+    total: "~93g protein &middot; ~1,810 kcal",
+    swap: "Magnesium + vitamin D adjunct (sun-exposed mushroom)",
+    meals: [
+      ["Breakfast","Oats (50g) cooked in milk + 1 tsp ground flaxseed + cinnamon + 5 walnut halves","18g","400 kcal"],
+      ["Mid-Morning","Roasted chana (25g) + seasonal fruit","7g","190 kcal"],
+      ["Lunch","2 roti + chole (1.5 cup, hing+cumin+ginger) + sun-dried mushroom sabzi (light mustard oil) + salad","24g","480 kcal"],
+      ["Evening","Chaas + pumpkin-sesame seed mix (20g)","8g","180 kcal"],
+      ["Dinner","Quinoa pulao (1 cup, mixed veg) + paneer cubes (100g) + cucumber raita","31g","460 kcal"],
+      ["Bedtime","Small warm turmeric milk (150ml)","5g","100 kcal"]
+    ]
+  },
+  5: {
+    theme: "Day 5 &mdash; Haryana Millet Day",
+    total: "~94g protein &middot; ~1,810 kcal",
+    swap: "Local dairy advantage + boiled methi-spinach (oxalate-smart)",
+    meals: [
+      ["Breakfast","Vegetable daliya + curd (150g) + roasted pumpkin seed sprinkle (10g)","17g","350 kcal"],
+      ["Mid-Morning","Roasted chana (25g) + guava","7g","180 kcal"],
+      ["Lunch","2 bajra roti + moong dal (1.5 cup, hing+cumin+ginger) + boiled methi-spinach sabzi + salad","26g","590 kcal"],
+      ["Evening","Warm steamed moong sprouts (1 cup, cumin-turmeric) + chaas + 1 small til-jaggery bite","12g","230 kcal"],
+      ["Dinner","Paneer bhurji (120g, mustard oil) + 1 roti + veg","27g","360 kcal"],
+      ["Bedtime","Small warm turmeric milk (150ml)","5g","100 kcal"]
+    ]
+  },
+  6: {
+    theme: "Day 6 &mdash; Kadhi &amp; Paneer Tikka",
+    total: "~88g protein &middot; ~1,790 kcal",
+    swap: "Zinc/sesame day &mdash; peanuts light, seeds emphasized",
+    meals: [
+      ["Breakfast","Vegetable poha with roasted peanuts (15g, light) + curd + pumpkin seed sprinkle","14g","340 kcal"],
+      ["Mid-Morning","Roasted chana (25g) + fresh fruit","7g","190 kcal"],
+      ["Lunch","2 roti + besan kadhi (1.5 cup, hing+cumin+ginger) + small rice (\u00bd cup) + salad","22g","530 kcal"],
+      ["Evening","Chaas + roasted makhana (20g) + 1 small til-jaggery bite","9g","210 kcal"],
+      ["Dinner","Paneer tikka, grilled (120g) + quinoa pulao (\u00bd cup) + salad","31g","420 kcal"],
+      ["Bedtime","Small warm turmeric milk (150ml)","5g","100 kcal"]
+    ]
+  },
+  7: {
+    theme: "Day 7 &mdash; Sunday Comfort: Rajma-Chawal",
+    total: "~94g protein &middot; ~1,770 kcal",
+    swap: "Fresh, not dried &mdash; classic comfort without the sulfite risk",
+    meals: [
+      ["Breakfast","Besan cheela \u00d72 (70g besan) with veggies + curd + fresh tomato chutney","20g","380 kcal"],
+      ["Mid-Morning","Glass of milk + 5 soaked almonds/walnuts (fresh, unsalted)","9g","220 kcal"],
+      ["Lunch","Rajma-chawal (1.5 cup rajma, hing+cumin+ginger + \u00be cup rice) + salad + fresh cucumber raita","26g","510 kcal"],
+      ["Evening","Roasted chana (25g) + chaas","8g","180 kcal"],
+      ["Dinner","Paneer bhurji (100g, mustard oil) + 2 roti + sabzi","26g","380 kcal"],
+      ["Bedtime","Small warm turmeric milk (150ml)","5g","100 kcal"]
+    ]
+  }
+};
+
+function renderDay(n){
+  const d = days[n];
+  let html = '<div class="day-theme">' + d.theme + '</div>';
+  html += '<div class="day-total">' + d.total + '</div>';
+  html += '<div class="day-swap">' + d.swap + '</div>';
+  d.meals.forEach(m => {
+    html += '<div class="meal"><div class="time">' + m[0] + '</div><div class="content">' +
+            '<div class="food">' + m[1] + '</div>' +
+            '<div class="chips"><span class="chip protein">' + m[2] + ' protein</span><span class="chip kcal">' + m[3] + '</span></div>' +
+            '</div></div>';
+  });
+  document.getElementById('dayContent').innerHTML = html;
+}
+
+document.querySelectorAll('.katori').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.katori').forEach(k => k.classList.remove('active'));
+    el.classList.add('active');
+    renderDay(el.dataset.day);
+  });
+});
+
+renderDay(1);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

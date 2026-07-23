@@ -1,0 +1,17 @@
+{
+  "name": "Fat-Loss + Stamina Thali",
+  "short_name": "Diet Thali",
+  "description": "Vegetarian, soy-free, egg-free fat-loss chart with stamina, endurance and metabolic balance.",
+  "start_url": "/diet/",
+  "scope": "/diet/",
+  "id": "/diet/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2A2118",
+  "theme_color": "#E3A438",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
