@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diet-thali-v1';
+const CACHE_NAME = 'diet-thali-v2';
 const ASSETS = [
   './',
   './index.html',
