@@ -1,8 +1,11 @@
-const CACHE_NAME = 'diet-thali-v7';
+const CACHE_NAME = 'diet-thali-v8';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (event) => {
