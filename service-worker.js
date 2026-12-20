@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diet-thali-v11';
+const CACHE_NAME = 'diet-thali-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -30,7 +30,7 @@ self.addEventListener('activate', (event) => {
 // chart still opens with no signal. Falls back to network, then to
 // whatever cached copy exists if the network fails.
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

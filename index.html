@@ -8,12 +8,14 @@
 <meta name="description" content="Vegetarian, soy-free, egg-free whole-food nutrition chart built for metabolic energy, endurance and clean digestion.">
 <meta name="theme-color" content="#E3A438">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Diet Thali">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -44,9 +46,18 @@
     font-family:'Inter', sans-serif;
     color: var(--ink);
     -webkit-font-smoothing:antialiased;
-    padding: 0 0 60px 0;
+    padding: 0 0 calc(60px + env(safe-area-inset-bottom, 0px)) 0;
+    overflow-wrap: break-word;
   }
-  .wrap{max-width:720px; margin:0 auto; padding: 28px 18px 0 18px;}
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding: max(24px, env(safe-area-inset-top, 24px)) max(18px, env(safe-area-inset-right, 18px)) 0 max(18px, env(safe-area-inset-left, 18px));
+  }
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;
+  }
 
   header.top{ text-align:left; margin-bottom:22px; }
   .eyebrow{
@@ -77,19 +88,20 @@
   }
   .card .desc{ color: var(--ink-soft); font-size:13.5px; margin-bottom:16px; line-height:1.5;}
 
-  .numgrid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
+  .numgrid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap:10px; }
   .numcell{
     background: var(--plate-2);
     border:1px solid var(--line);
     border-radius:12px;
     padding:12px 14px;
+    min-width: 0;
   }
   .numcell .label{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); font-weight:600;}
-  .numcell .value{ font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600; margin-top:3px; color:var(--ink);}
+  .numcell .value{ font-family:'IBM Plex Mono', monospace; font-size:clamp(16px, 4.4vw, 20px); font-weight:600; margin-top:3px; color:var(--ink);}
   .numcell .tag{ font-size:11.5px; color:var(--maroon); margin-top:2px; font-weight:600;}
   .numcell.accent{ background: linear-gradient(135deg, #FBEFD8, #F6E4C2); border-color:#E9D3A4;}
 
-  .microgrid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-top:12px; }
+  .microgrid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap:8px; margin-top:12px; }
   .microcell{
     background: var(--amber-soft); border:1px solid #EAD9A8; border-radius:10px;
     padding:9px 8px; text-align:center;
@@ -129,21 +141,27 @@
 
   .thali-row{
     display:flex; gap:10px; overflow-x:auto; padding: 4px 2px 14px 2px;
+    scroll-snap-type: inline proximity;
     -ms-overflow-style:none; scrollbar-width:none;
   }
   .thali-row::-webkit-scrollbar{ display:none; }
   .katori{
     flex: 0 0 auto;
-    width:56px; height:56px; border-radius:50%;
+    min-width:56px; min-height:56px; padding:6px; border-radius:50%;
     display:flex; align-items:center; justify-content:center; flex-direction:column;
     background: linear-gradient(160deg, #D8DCDE, #AEB4B8);
     border: 2px solid #93999D;
-    color:#3A3A3A; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:11px;
-    cursor:pointer;
+    color:#2B2B2B; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:11px;
+    cursor:pointer; scroll-snap-align: start;
     box-shadow: inset 0 -3px 6px rgba(0,0,0,0.18), 0 2px 4px rgba(0,0,0,0.25);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
   }
-  .katori span.d{font-size:13px;}
+  .katori span.d{font-size:13px; line-height: 1.1;}
+  .katori.is-today::after{
+    content:""; position:absolute; top:4px; right:6px; width:6px; height:6px;
+    border-radius:50%; background: var(--maroon);
+  }
   .katori:hover{ transform: translateY(-2px); }
   .katori.active{
     background: linear-gradient(160deg, var(--turmeric), #C97F1E);
@@ -169,6 +187,10 @@
     flex:0 0 84px; font-size:11px; text-transform:uppercase; letter-spacing:0.04em;
     color:var(--ink-soft); font-weight:700; padding-top:2px;
   }
+  @media (max-width: 440px){
+    .meal{ flex-direction: column; gap: 4px; }
+    .meal .time{ flex: none; padding-top: 0; }
+  }
   .meal .content{ flex:1; }
   .meal .food{ font-size:14.5px; line-height:1.45; color:var(--ink); }
   .meal .chips{ margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
@@ -184,6 +206,9 @@
   ul.rules li b{ color:var(--maroon); }
   ul.rules li.sub-rule{ font-size:12.5px; color:var(--ink-soft); list-style:none; margin:-4px 0 10px -18px; padding-left:18px; }
 
+  .table-wrap{
+    overflow-x:auto; max-inline-size:100%; container-type:inline-size;
+  }
   table.protein-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
   table.protein-table th{
     text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.05em;
@@ -191,8 +216,24 @@
   }
   table.protein-table td{ padding:8px; border-bottom:1px solid var(--line); }
   table.protein-table td.g{ font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--curry-dark); white-space:nowrap; }
-  table.protein-table tr.dropped td{ color:#B0A48F; }
-  table.protein-table tr.dropped td.g{ color:#B0A48F; text-decoration:line-through; }
+  table.protein-table tr.dropped td{ color:#786954; }
+  table.protein-table tr.dropped td.g{ color:#786954; text-decoration:line-through; }
+
+  @container (width < 460px){
+    table.protein-table, table.protein-table thead, table.protein-table tbody,
+    table.protein-table tr, table.protein-table th, table.protein-table td{
+      display:block;
+    }
+    table.protein-table thead{ display:none; }
+    table.protein-table tr{
+      background: var(--plate-2); border: 1px solid var(--line);
+      border-radius: 10px; padding: 8px 10px; margin-bottom: 8px;
+    }
+    table.protein-table td{ border:none; padding: 2px 0; }
+    table.protein-table td:first-child{ font-weight: 700; }
+    table.protein-table td.g::before{ content:"Protein: "; color:var(--ink-soft); font-weight:600; }
+    table.protein-table td:last-child{ font-size:12.5px; color:var(--ink-soft); }
+  }
 
   .topper-grid{ display:grid; grid-template-columns:1fr; gap:10px; }
   .topper{
@@ -206,7 +247,20 @@
   .disclaimer{
     color:#B9AF9C; font-size:12px; line-height:1.6; text-align:center; margin-top:26px; padding:0 10px;
   }
-  .footer-tag{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size:11px; color:#8A7C64; margin-top:8px; letter-spacing:0.05em; }
+  .footer-tag{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size:11px; color:#B9AF9C; margin-top:8px; letter-spacing:0.05em; }
+  .trifecta-links{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px;
+  }
+  .trifecta-links a{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:36px; padding:6px 14px; border-radius:999px;
+    border:1px solid rgba(227,164,56,0.45); background: rgba(227,164,56,0.10);
+    color:#E3A438; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600;
+    text-decoration:none;
+  }
+  @media (pointer: coarse){
+    .trifecta-links a{ min-height:44px; }
+  }
 </style>
 </head>
 <body>
@@ -217,6 +271,8 @@
     <h1>Fat-Loss + Stamina Thali</h1>
     <div class="sub">Rebuilt for fat loss, aerobic stamina, metabolic resilience and clean recovery &mdash; using 100% whole food, no supplements, no eggs, no soy.</div>
   </header>
+
+  <main id="main-content">
 
   <div class="card">
     <h2>Nutrition Targets</h2>
@@ -335,9 +391,9 @@
     <div class="check kept">
       <div class="icon">&#8599;</div>
       <div class="body">
-        <div class="verdict">Immunity + Bone</div>
-        <div class="title">Vitamin D &mdash; sun first, food second</div>
-        <div class="text">Adequate vitamin D supports muscle recovery, energy and immune health. 10-15 minutes of midday sun plus sun-exposed mushrooms and fortified dairy help maintain stores naturally.</div>
+        <div class="verdict">Immunity, Bone &amp; B12/Iodine</div>
+        <div class="title">Vitamin D, B12 &amp; salt iodine honesty</div>
+        <div class="text">10-15 minutes of midday sun helps Vitamin D, though indoor desk work/winter fog can leave stores low; dairy provides baseline B12 (often borderline in Indian vegetarian diets). Keep <b>iodized salt</b> as your primary cooking salt (rock salt/<i>sendha namak</i> lacks iodine) and verify fasting B12 / 25-OH D labs with a clinician if fatigue persists.</div>
       </div>
     </div>
     <div class="check kept">
@@ -367,7 +423,7 @@
       <div class="body">
         <div class="verdict">Biggest Hidden Trigger</div>
         <div class="title">Late heavy dinners trigger nocturnal acidity</div>
-        <div class="text">Lying down soon after heavy meals impairs gastric emptying and sleep quality. That's why this chart uses <b>small non-fried meals, dinner finished by 19:45 (2+ hours before 22:00 sleep)</b> and a <b>small warm bedtime milk</b> (skip if late acidity flares).</div>
+        <div class="text">Lying down soon after heavy meals impairs gastric emptying and sleep quality. That's why this chart uses <b>small non-fried meals, dinner finished by 19:45 (2+ hours before 22:00 sleep)</b> and warm spiced milk timed <b>~20:30&ndash;21:00 (60&ndash;90 min pre-sleep; omit excess pepper or skip if late acidity flares)</b>.</div>
       </div>
     </div>
     <div class="check warn">
@@ -414,37 +470,37 @@
 
   <div class="card">
     <h2>7-Day Meal Rotation</h2>
-    <div class="desc">Small, non-fried meals (reflux-smart) &middot; hing+cumin+ginger in every legume dish &middot; curd by day, chaas by night &middot; milk never with fruit &middot; mustard oil over refined oils. Tap a day.</div>
-    <div class="thali-row" id="dayTabs">
-      <div class="katori active" data-day="1">Day<span class="d">1</span></div>
-      <div class="katori" data-day="2">Day<span class="d">2</span></div>
-      <div class="katori" data-day="3">Day<span class="d">3</span></div>
-      <div class="katori" data-day="4">Day<span class="d">4</span></div>
-      <div class="katori" data-day="5">Day<span class="d">5</span></div>
-      <div class="katori" data-day="6">Day<span class="d">6</span></div>
-      <div class="katori" data-day="7">Day<span class="d">7</span></div>
+    <div class="desc">Base menus deliver ~93&ndash;101g protein and ~1,630&ndash;1,680 kcal; layer 1&ndash;2 whole-food toppers below to hit Cut (1,750&ndash;1,950 kcal) or Recomp (2,000&ndash;2,200 kcal) targets. Hing+cumin+ginger in every legume dish &middot; curd by day, chaas by night &middot; milk never with fruit &middot; mustard oil over refined oils.</div>
+    <div class="thali-row" id="dayTabs" role="tablist" aria-label="7-Day Meal Rotation">
+      <button type="button" class="katori" role="tab" aria-selected="true" data-day="1">Day<span class="d">1</span></button>
+      <button type="button" class="katori" role="tab" aria-selected="false" data-day="2">Day<span class="d">2</span></button>
+      <button type="button" class="katori" role="tab" aria-selected="false" data-day="3">Day<span class="d">3</span></button>
+      <button type="button" class="katori" role="tab" aria-selected="false" data-day="4">Day<span class="d">4</span></button>
+      <button type="button" class="katori" role="tab" aria-selected="false" data-day="5">Day<span class="d">5</span></button>
+      <button type="button" class="katori" role="tab" aria-selected="false" data-day="6">Day<span class="d">6</span></button>
+      <button type="button" class="katori" role="tab" aria-selected="false" data-day="7">Day<span class="d">7</span></button>
     </div>
 
-    <div id="dayContent"></div>
+    <div id="dayContent" role="tabpanel" aria-live="polite"></div>
   </div>
 
   <div class="card">
     <h2>Ground Rules</h2>
     <div class="desc">Built for endurance, metabolic resilience and clean digestion &mdash; not crash weight loss.</div>
     <ul class="rules">
-      <li><b>Evening gym + 4-Machine Zone-2 daily.</b> Train in a 75–120 min evening window ending by 19:00: 10 min incline treadmill warm-up &rarr; 5 simple strength moves &rarr; 40–50 min across cross trainer, stationary bike &amp; rowing machine &rarr; 10–15 min stretch &amp; breathwork (5 strength days + 1 boxing/grip/arms day + Sunday optional rest or active recovery).</li>
+      <li><b>Evening gym + 4-Machine Zone-2 daily.</b> Train in a 75–120 min evening window ending by 19:00: 10 min incline treadmill warm-up &rarr; 5 simple strength moves &rarr; 40–50 min (25–30 min on 75m crunch days) across cross trainer, stationary bike &amp; rowing machine &rarr; 10–15 min stretch &amp; breathwork (5 strength days + 1 boxing/grip/arms day + Sunday optional rest or active recovery).</li>
       <li class="sub-rule">Warm up 10 min progressively, favor low-impact cardio machines over high-impact jumping, sip lukewarm/room-temp water and keep recovery days low-impact.</li>
       <li><b>Practice breathing work daily.</b> 10 minutes of anulom-vilom or slow diaphragmatic breathing supports vital capacity and autonomic calm.</li>
       <li><b>Sleep 7.5&ndash;8.5 hours.</b> Endocrine recovery, appetite regulation and muscle repair depend on consistent sleep.</li>
       <li><b>Get 10-15 minutes of midday sun.</b> Your most realistic food-free vitamin D source.</li>
-      <li><b>Early Dinner Curfew (19:15–19:45):</b> small non-fried meals, dinner finished by 19:45 (at least 2h 15m before 22:00 sleep), don't lie down right after eating.</li>
+      <li><b>Early Dinner Curfew (19:15–19:45) &amp; Milk Window (~20:30–21:00):</b> small non-fried meals, dinner finished by 19:45 (at least 2h 15m before 22:00 sleep) and warm spiced haldi milk taken 60&ndash;90 min before lying down (skip if late acidity flares).</li>
       <li><b>Cut portions, not curries.</b> Reduce roti/rice quantity before touching the dal or sabzi.</li>
       <li><b>Cook every legume with hing, cumin and ginger.</b> Measurably reduces the bloating legumes are prone to causing.</li>
       <li><b>Curd by day, buttermilk by night.</b> Have curd at breakfast/lunch when digestion is strongest; switch to chaas or warm broth in the evening.</li>
       <li><b>Milk stays away from fruit.</b> Pair milk with turmeric or nuts only.</li>
       <li><b>Sprouts warm, not raw.</b> A quick steam with cumin and turmeric &mdash; better digestion, lower food-safety risk.</li>
       <li><b>Avoid sulfite-heavy and packaged foods.</b> Sulfite-treated golden raisins, achaar/pickles, packaged juices, chips and namkeen &mdash; fresh and freshly cooked instead.</li>
-      <li><b>Use mustard oil over refined sunflower/soybean/corn oil.</b> Improves plant omega-3 balance and caps added oil at ~3-4 tsp/day total.</li>
+      <li><b>Use mustard oil, iodized cooking salt &amp; daily flax/walnuts.</b> Cold-pressed mustard oil replaces refined seed oils (~3-4 tsp/day total); keep <b>iodized salt</b> as primary household salt (reserve rock salt for occasional seasoning) and fold 1 tsp (5g) ground flaxseed + 2 walnut halves into breakfast/evening snacks daily.</li>
       <li><b>Water: 3.2-3.8 L/day.</b> Warm jeera or ajwain water in the morning supports clean digestion.</li>
       <li><b>MATADOR diet breaks:</b> Run 4&ndash;6 weeks on deficit then 1 week at maintenance (~2,550&ndash;2,700 kcal) or a weekly refeed to keep metabolism and training drive responsive.</li>
       <li><b>Recalculate every 4-6 weeks.</b> Re-check energy expenditure as weight and training volume evolve.</li>
@@ -454,23 +510,28 @@
   <div class="card">
     <h2>Protein, Without Soy Or Eggs</h2>
     <div class="desc">Your natural, dairy-forward protein toolkit.</div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Whole-food vegetarian protein sources">
     <table class="protein-table">
-      <tr><th>Food</th><th>Protein</th><th>Note</th></tr>
-      <tr><td>High-Protein / Low-Fat Paneer</td><td class="g">~20-25g/100g</td><td>Amul High Protein / Milky Mist Low-Fat Paneer (drained); double protein per kcal</td></tr>
+      <caption class="sr-only">Whole-food vegetarian protein sources and notes</caption>
+      <thead><tr><th scope="col">Food</th><th scope="col">Protein</th><th scope="col">Note</th></tr></thead>
+      <tbody>
+      <tr><td>High-Protein / Low-Fat Paneer</td><td class="g">~20-25g/100g</td><td>Amul High Protein (25g P, 6g F, ~170 kcal/100g drained) / Milky Mist Low-Fat Paneer</td></tr>
       <tr><td>Homemade Toned Hung Curd</td><td class="g">~9-10g/100g</td><td>Muslin-strained double-toned dahi for daytime protein density (~90 kcal/100g)</td></tr>
       <tr><td>Roasted Chana Sattu</td><td class="g">~22g/100g</td><td>25-30g stirred into lemon-jeera water for fast whole-food protein (~6-7g/serving)</td></tr>
       <tr><td>Roasted chana (bhuna chana)</td><td class="g">~20g/100g</td><td>Best pocket snack &mdash; cheaper than any protein bar, replaces peanut-heavy snacking</td></tr>
       <tr><td>Besan (chickpea flour)</td><td class="g">~22g/100g</td><td>Cheelas/kadhi &mdash; an underused protein source</td></tr>
-      <tr><td>Rajma / black chana / chole (cooked)</td><td class="g">~14-15g/cup</td><td>Always with hing + cumin + ginger for easy digestion</td></tr>
+      <tr><td>Rajma / black chana / chole (cooked)</td><td class="g">~14-15g/cup</td><td>1.5 cup solid = ~21-22g (~15-17g in thinner curry); cook with hing + cumin + ginger</td></tr>
       <tr><td>Moong dal (cooked)</td><td class="g">~10-12g/cup</td><td>Best digestibility of all dals</td></tr>
-      <tr><td>Curd (daytime) / buttermilk (evening)</td><td class="g">~5-8g/100g</td><td>Curd at breakfast/lunch, chaas at night</td></tr>
-      <tr><td>Milk (toned)</td><td class="g">~7g/cup</td><td>Pair with turmeric or nuts, never fruit</td></tr>
-      <tr><td>Pumpkin seeds</td><td class="g">~19g/100g</td><td>Zinc + magnesium; sprinkle on curd, daliya, poha</td></tr>
+      <tr><td>Curd (daytime) / chaas (evening)</td><td class="g">~3.5-4g/100g</td><td>Curd ~4g/100g at breakfast/lunch; thin chaas ~1.5g/100ml at night</td></tr>
+      <tr><td>Milk (toned)</td><td class="g">~5g/150ml</td><td>~3.2g/100ml; pair with turmeric or nuts, never fruit</td></tr>
+      <tr><td>Pumpkin seeds</td><td class="g">~23-30g/100g</td><td>~3.5-4.5g per 15g tbsp; zinc + magnesium on curd, daliya, poha</td></tr>
       <tr><td>Sesame seeds (til)</td><td class="g">~18g/100g</td><td>Zinc + calcium; classical Ayurvedic winter food too</td></tr>
       <tr><td>Peanuts</td><td class="g">~26g/100g</td><td>Calorie-dense; kept light and rotated with roasted chana and seeds</td></tr>
       <tr class="dropped"><td>Eggs</td><td class="g">~13g/100g</td><td>Excluded &mdash; dietary preference, unrelated to nutrition</td></tr>
       <tr class="dropped"><td>Soya chunks / tofu</td><td class="g">~52g / ~10-12g per 100g</td><td>Excluded &mdash; Ayurvedic practitioner preference</td></tr>
+      </tbody>
     </table>
+    </div>
   </div>
 
   <div class="card">
@@ -480,15 +541,20 @@
       <div class="topper"><div><div class="t-name">Extra 100g High-Protein Paneer (drained)</div><div class="t-desc">Amul High Protein or low-fat paneer (~160 kcal, 6&ndash;8g fat)</div></div><div class="t-g">+22-25g</div></div>
       <div class="topper"><div><div class="t-name">Homemade Toned Hung Curd bowl</div><div class="t-desc">150&ndash;200g muslin-strained double-toned dahi (daytime)</div></div><div class="t-g">+15-19g</div></div>
       <div class="topper"><div><div class="t-name">Sattu drink</div><div class="t-desc">25-30g roasted chana sattu in water with lemon + roasted cumin</div></div><div class="t-g">+6-7g</div></div>
-      <div class="topper"><div><div class="t-name">Mixed seed sprinkle</div><div class="t-desc">Pumpkin + sesame + ground flax, 20g on curd or daliya</div></div><div class="t-g">+8-10g</div></div>
+      <div class="topper"><div><div class="t-name">Mixed seed sprinkle</div><div class="t-desc">Pumpkin + sesame + ground flax, 20g on curd or daliya</div></div><div class="t-g">+4-5g</div></div>
     </div>
   </div>
 
-  <div class="disclaimer">
+  </main>
+
+  <footer class="disclaimer">
     Educational nutrition guide blending sports nutrition research with traditional Ayurvedic food pairing &mdash; 100% vegetarian, egg-free, soy-free, food-only, no supplements. Supports training recovery and digestive comfort alongside professional clinical guidance. Recalculate targets every 4-6 weeks as body composition changes.
-  </div>
+  </footer>
   <div class="footer-tag">105-135 g protein &middot; 160-210 g carbs &middot; &ge;55 g fat &middot; Cut 1,750-1,950 / Recomp 2,000-2,200 kcal &middot; food-only</div>
-  <div class="footer-tag" style="margin-top:10px;"><a href="../gym/" style="color:#E3A438; text-decoration:none;">Commando Gym</a> &middot; <a href="../schedule/" style="color:#E3A438; text-decoration:none;">Master Schedule</a></div>
+  <nav class="trifecta-links" aria-label="Companion apps">
+    <a href="../gym/">Commando Gym</a>
+    <a href="../schedule/">Master Schedule</a>
+  </nav>
 
 </div>
 
@@ -496,21 +562,21 @@
 const days = {
   1: {
     theme: "Day 1 &mdash; Desi Street &amp; High Protein",
-    total: "~103g protein &middot; ~1,680 kcal",
+    total: "~101g protein &middot; ~1,680 kcal",
     swap: "Stuffed paneer cheelas + Amritsari rajma + paneer bhurji",
     meals: [
       ["Wake-up","Warm ginger-tulsi water (soothing morning infusion)","0g","0 kcal"],
       ["Breakfast","Stuffed paneer cheelas \u00d72 (60g besan batter, 80g spiced low-fat paneer, carrots) + mint chutney","25g","380 kcal"],
       ["Mid-Morning","Roasted bhuna chana (30g) + 1 seasonal orange / sweet lime (Vitamin C iron booster)","7g","160 kcal"],
-      ["Lunch","2 multigrain phulkas + Amritsari rajma (1.5 cup, hing+cumin+ginger) + cucumber-radish salad with lemon + 100g curd","24g","460 kcal"],
-      ["Evening","Steamed warm moong sprouts chaat (1 cup, cumin-turmeric, onions, tomatoes, lemon) + warm adrak chai (unsweetened/light jaggery) or green tea","12g","180 kcal"],
+      ["Lunch","2 multigrain phulkas + Amritsari rajma (1.5 cup, hing+cumin+ginger) + cucumber-carrot salad with lemon + 100g curd","24g","460 kcal"],
+      ["Evening","Steamed warm moong sprouts chaat (1 cup, cumin-turmeric, onions, tomatoes, lemon, 1 tsp flaxseed) + warm ginger-tulsi infusion (space tea 45-60m)","12g","180 kcal"],
       ["Dinner (7:30pm)","Paneer bhurji (120g low-fat paneer, mustard oil, capsicum-onion-tomato) + 1 missi roti + warm lauki soup","28g","390 kcal"],
-      ["Bedtime","Warm golden haldi milk with black pepper and cinnamon (150ml)","7g","110 kcal"]
+      ["Evening (~8:45pm)","Warm golden haldi milk with a pinch of black pepper and cinnamon (150ml; 60-90m pre-sleep)","5g","110 kcal"]
     ]
   },
   2: {
     theme: "Day 2 &mdash; Nitrate &amp; Stamina Boost Day",
-    total: "~97g protein &middot; ~1,650 kcal",
+    total: "~95g protein &middot; ~1,650 kcal",
     swap: "Nitrate/stamina day &mdash; sattu jaljeera cooler + grilled paneer platter",
     meals: [
       ["Wake-up","Warm water with a pinch of cinnamon and crushed ginger","0g","0 kcal"],
@@ -518,27 +584,27 @@ const days = {
       ["Mid-Morning","Sattu jaljeera cooler (25g roasted chana sattu in water with lemon, mint, roasted cumin, black salt)","7g","120 kcal"],
       ["Lunch","2 jowar/bajra rotis + tari-wali kala chana (1.5 cup, tomatoes, garlic, ginger, ajwain) + steamed beet-carrot salad with lemon","22g","470 kcal"],
       ["Evening","Roasted spiced makhana (25g) + 20g roasted chana + thin spiced chaas","8g","180 kcal"],
-      ["Dinner (7:30pm)","Grilled paneer &amp; veggie platter (130g paneer cubes, hung curd marinade, ajwain, kasuri methi) + 1 phulka + moong soup","32g","410 kcal"],
-      ["Bedtime","Warm nutmeg-cinnamon milk (150ml)","7g","100 kcal"]
+      ["Dinner (7:30pm)","Grilled paneer &amp; veggie platter (130g paneer cubes, heat-set hung curd marinade, ajwain, kasuri methi) + 1 phulka + moong soup","32g","410 kcal"],
+      ["Evening (~8:45pm)","Warm nutmeg-cinnamon milk (150ml; 60-90m pre-sleep)","5g","100 kcal"]
     ]
   },
   3: {
     theme: "Day 3 &mdash; South Indian Light &amp; Digestive Reset",
-    total: "~95g protein &middot; ~1,630 kcal",
+    total: "~93g protein &middot; ~1,630 kcal",
     swap: "Antioxidant day &mdash; steamed moong idlis + sambar + paneer quinoa pulao",
     meals: [
       ["Wake-up","Warm ajwain-jeera water (light digestive start)","0g","0 kcal"],
       ["Breakfast","Steamed moong dal &amp; vegetable idlis \u00d73 + hot vegetable sambar (1.5 cup) + 1 tbsp fresh coconut-mint chutney","22g","380 kcal"],
       ["Mid-Morning","1 medium fresh guava with black salt + 5 soaked almonds and 2 walnuts","4g","150 kcal"],
-      ["Lunch","2 phulkas + yellow moong dal tadka (1.5 cup, generous garlic, jeera, hing) + palak bhurji (garlic spinach) + 100g curd","24g","450 kcal"],
+      ["Lunch","2 phulkas + yellow moong dal tadka (1.5 cup, garlic, jeera, hing) + palak bhurji (with lemon) + 100g curd (binds oxalates)","24g","450 kcal"],
       ["Evening","Warm boiled sweet corn and peanut chaat (15g peanuts, 40g corn, onions, green chili, lemon) + green tea","8g","170 kcal"],
       ["Dinner (7:30pm)","Paneer quinoa pulao (110g pan-seared paneer cubes, 40g dry-measured quinoa, mixed veggies) + warm clear tomato-coriander soup","30g","380 kcal"],
-      ["Bedtime","Warm turmeric milk with crushed black pepper (150ml)","7g","100 kcal"]
+      ["Evening (~8:45pm)","Warm turmeric milk with a pinch of crushed black pepper (150ml; 60-90m pre-sleep)","5g","100 kcal"]
     ]
   },
   4: {
     theme: "Day 4 &mdash; Spiced Botanical &amp; Iron Day",
-    total: "~99g protein &middot; ~1,660 kcal",
+    total: "~97g protein &middot; ~1,660 kcal",
     swap: "Besan-methi cheela + lobia curry + homestyle palak paneer",
     meals: [
       ["Wake-up","Warm tulsi-ginger-black pepper infusion","0g","0 kcal"],
@@ -547,52 +613,58 @@ const days = {
       ["Lunch","2 phulkas + lobia curry (1.5 cup, black-eyed peas, ginger, cumin, tomatoes) + dry methi-gajar + cucumber-radish salad","22g","460 kcal"],
       ["Evening","Spiced sattu drink (25g sattu with lemon juice, mint, black pepper, rock salt) + 15g pumpkin seeds","10g","160 kcal"],
       ["Dinner (7:30pm)","Homestyle palak paneer (130g low-fat paneer, blanched spinach gravy, garlic, ginger, kasuri methi) + 1 phulka + veg broth","30g","390 kcal"],
-      ["Bedtime","Warm golden haldi milk (150ml)","7g","110 kcal"]
+      ["Evening (~8:45pm)","Warm golden haldi milk (150ml; 60-90m pre-sleep)","5g","110 kcal"]
     ]
   },
   5: {
     theme: "Day 5 &mdash; Haryana Desi Millets &amp; Fiber",
-    total: "~101g protein &middot; ~1,670 kcal",
+    total: "~99g protein &middot; ~1,670 kcal",
     swap: "Bajra rotis + panchmel mixed dal + paneer bhurji &amp; daliya khichdi",
     meals: [
       ["Wake-up","Warm lemon-ginger water","0g","0 kcal"],
-      ["Breakfast","Spiced paneer bhurji (110g paneer, onions, tomatoes, capsicum) + 1 warm multigrain roti + 100g fresh curd","27g","400 kcal"],
+      ["Breakfast","Spiced paneer bhurji (110g paneer, onions, capsicum; omit sour tomato with curd if acidity flares) + 1 multigrain roti + 100g curd","27g","400 kcal"],
       ["Mid-Morning","1 seasonal orange or pear + 15g roasted sunflower and pumpkin seeds","5g","150 kcal"],
       ["Lunch","2 bajra/jowar rotis + panchmel mixed dal (1.5 cup, moong, masoor, chana, arhar with hing) + bhindi masala + raw salad","25g","480 kcal"],
       ["Evening","Steamed warm chana chaat (60g boiled chickpeas, onions, tomatoes, coriander, lemon) + thin spiced chaas","10g","170 kcal"],
       ["Dinner (7:30pm)","Comfort daliya khichdi (broken wheat, yellow moong dal, carrots, peas) + 70g grilled paneer tikka cubes","27g","370 kcal"],
-      ["Bedtime","Warm milk with a pinch of nutmeg and black pepper (150ml)","7g","100 kcal"]
+      ["Evening (~8:45pm)","Warm milk with a pinch of nutmeg and black pepper (150ml; 60-90m pre-sleep)","5g","100 kcal"]
     ]
   },
   6: {
     theme: "Day 6 &mdash; Tandoori Feast &amp; Chaat Day",
-    total: "~98g protein &middot; ~1,650 kcal",
+    total: "~96g protein &middot; ~1,650 kcal",
     swap: "Moong dal cheela + pindi chole + tandoori paneer tikka platter",
     meals: [
       ["Wake-up","Warm ajwain water","0g","0 kcal"],
       ["Breakfast","High-protein moong dal cheela (soaked yellow moong batter, 70g grated paneer, coriander) + mint chutney","25g","380 kcal"],
       ["Mid-Morning","1 bowl fresh papaya (digestive enzymes) + 25g roasted bhuna chana","7g","160 kcal"],
-      ["Lunch","2 phulkas + pindi chole (1.5 cup, slow-cooked with tea-leaf brew, anardana, dried ginger, hing) + pickled ginger + 100g curd","23g","470 kcal"],
+      ["Lunch","2 phulkas + pindi chole (1.5 cup, slow-cooked with dried amla, anardana, dried ginger, hing) + fresh ginger juliennes with lemon + 100g curd","23g","470 kcal"],
       ["Evening","Roasted spiced makhana (25g) + warm ginger-tulsi green tea","4g","130 kcal"],
-      ["Dinner (7:30pm)","Tandoori paneer tikka platter (130g paneer cubes, bell peppers, onions, hung curd, tandoori masala) + 1 missi roti + salad","32g","410 kcal"],
-      ["Bedtime","Warm cinnamon haldi milk (150ml)","7g","100 kcal"]
+      ["Dinner (7:30pm)","Tandoori paneer tikka platter (130g paneer, heat-set hung curd marinade, tandoori masala) + 1 missi roti + warm sauteed greens","32g","410 kcal"],
+      ["Evening (~8:45pm)","Warm cinnamon haldi milk (150ml; 60-90m pre-sleep)","5g","100 kcal"]
     ]
   },
   7: {
     theme: "Day 7 &mdash; Sunday Comfort &amp; Respiratory Reset",
-    total: "~95g protein &middot; ~1,630 kcal",
+    total: "~93g protein &middot; ~1,630 kcal",
     swap: "Savory poha with paneer + classic rajma-chawal + lauki-chana dal",
     meals: [
       ["Wake-up","Warm ginger-honey-lemon water (honey stirred into lukewarm water)","0g","0 kcal"],
       ["Breakfast","Savory vegetable poha (with peas, carrots, mustard seeds, curry leaves) + 15g peanuts + 60g pan-seared paneer cubes","19g","380 kcal"],
       ["Mid-Morning","Sattu jaljeera cooler (25g sattu in room-temp water with lemon, mint, black salt) + 4 soaked almonds","8g","140 kcal"],
-      ["Lunch","Sunday classic rajma-chawal (1 cup steamed Basmati rice, 1.5 cup homestyle rajma with hing) + cucumber-tomato salad + papad","22g","470 kcal"],
+      ["Lunch","Sunday classic rajma-chawal (1 cup steamed Basmati rice, 1.5 cup homestyle rajma with hing) + cucumber-carrot-tomato salad + plain roasted moong papad","22g","470 kcal"],
       ["Evening","Steamed warm moong sprouts (1 cup, black salt, lemon, roasted cumin) + thin spiced chaas","12g","170 kcal"],
       ["Dinner (7:30pm)","Light lauki-chana dal (1.5 cup) + 1 warm phulka + 60g sauteed paneer cubes in dal","27g","370 kcal"],
-      ["Bedtime","Warm golden haldi milk with crushed black pepper (150ml)","7g","100 kcal"]
+      ["Evening (~8:45pm)","Warm golden haldi milk with a pinch of crushed black pepper (150ml; 60-90m pre-sleep)","5g","100 kcal"]
     ]
   }
 };
+
+function getIstRotationDay() {
+  const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short' }).format(new Date());
+  const map = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+  return map[wd] || 1;
+}
 
 function renderDay(n){
   const d = days[n];
@@ -608,19 +680,49 @@ function renderDay(n){
   document.getElementById('dayContent').innerHTML = html;
 }
 
-document.querySelectorAll('.katori').forEach(el => {
-  el.addEventListener('click', () => {
-    document.querySelectorAll('.katori').forEach(k => k.classList.remove('active'));
-    el.classList.add('active');
-    renderDay(el.dataset.day);
+const tabs = Array.from(document.querySelectorAll('.katori'));
+function selectDay(dayNum, scrollInto = true) {
+  tabs.forEach(k => {
+    const active = Number(k.dataset.day) === Number(dayNum);
+    k.classList.toggle('active', active);
+    k.setAttribute('aria-selected', active ? 'true' : 'false');
+    k.tabIndex = active ? 0 : -1;
+    if (active && scrollInto) {
+      k.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  });
+  renderDay(dayNum);
+}
+
+const todayRot = getIstRotationDay();
+tabs.forEach((el, idx) => {
+  if (Number(el.dataset.day) === todayRot) el.classList.add('is-today');
+  el.addEventListener('click', () => selectDay(el.dataset.day));
+  el.addEventListener('keydown', (e) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    let nextIdx = idx;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = tabs.length - 1;
+    tabs[nextIdx].focus();
+    selectDay(tabs[nextIdx].dataset.day);
   });
 });
 
-renderDay(1);
+selectDay(todayRot, false);
 
 if ('serviceWorker' in navigator) {
+  let swRefreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!swRefreshing) {
+      swRefreshing = true;
+      window.location.reload();
+    }
+  });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' }).catch(() => {});
   });
 }
 </script>
