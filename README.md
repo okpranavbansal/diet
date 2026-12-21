@@ -6,7 +6,7 @@ Personal, unlisted PWA. A single-page, offline-capable diet chart — vegetarian
 
 - `index.html` — the entire app (markup, styles, meal data, rendering logic).
 - `manifest.webmanifest` — PWA manifest, scoped to `/diet/`.
-- `service-worker.js` — cache-first service worker for offline use (`diet-thali-v13`).
+- `service-worker.js` — cache-first service worker for offline use (`diet-thali-v14`).
 - `icons/` — app icons (192, 512 and Apple touch sizes).
 - `robots.txt` — blocks indexing (`noindex`); the page is also unlisted (no links from the profile site).
 
