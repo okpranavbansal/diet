@@ -734,7 +734,7 @@
           loss (~0.6&ndash;0.9 kg/week, paced for skin elasticity); <b>Recomp Gear (2,000&ndash;2,200 kcal)</b> fuels
           heavy lifting, interval conditioning and 2h+ gym weeks (~0.6&ndash;0.8 kg/week). Hold dietary fat
           &ge;55&ndash;65g/day (&ge;25% kcal) to support endocrine health and run a <b>7-day MATADOR maintenance break
-            every 4&ndash;6 weeks</b> (or 1 weekly carb refeed) so metabolic rate and energy stay sharp.
+            (planned pause at maintenance calories) every 4&ndash;6 weeks</b> (or 1 weekly carb refeed) so metabolic rate and energy stay sharp.
         </div>
       </div>
 
@@ -976,13 +976,13 @@
         </div>
         <ul class="rules">
           <li><b>Evening gym + 4-Machine Zone-2 daily.</b> Train in a 75–120 min evening window ending by 19:00: 10 min
-            incline treadmill warm-up &rarr; 5 simple strength moves &rarr; 30–50 min (20–25 min on 75m crunch days)
-            progressively across cross trainer, stationary bike &amp; optional rowing machine &rarr; 10–15 min stretch
+            incline treadmill warm-up &rarr; 5 simple strength moves (35m on 75m crunch; 40–45m full) &rarr; 25–50 min
+            progressively across cross trainer, stationary bike &amp; optional rowing machine &rarr; 5–15 min stretch
             &amp; breathwork (5 strength days + 1 boxing/4x4/grip day + Sunday rest first or easy active flush).</li>
           <li class="sub-rule">Warm up 10 min progressively, favor low-impact cardio machines over high-impact jumping,
             sip lukewarm/room-temp water and keep recovery days low-impact.</li>
-          <li><b>Practice breathing work daily.</b> 10 minutes of anulom-vilom or slow diaphragmatic breathing supports
-            vital capacity and autonomic calm.</li>
+          <li><b>Practice breathing work daily.</b> 5–10 minutes of anulom-vilom or slow diaphragmatic breathing inside
+            the 07:00–07:30 awakening block supports vital capacity and autonomic calm.</li>
           <li><b>Sleep 7.5&ndash;8.5 hours.</b> Endocrine recovery, appetite regulation and muscle repair depend on
             consistent sleep.</li>
           <li><b>Get 10-15 minutes of midday sun.</b> Your most realistic food-free vitamin D source.</li>
@@ -1004,7 +1004,7 @@
             salt for occasional seasoning) and fold 1 tsp (5g) ground flaxseed + 2 walnut halves into breakfast/evening
             snacks daily.</li>
           <li><b>Water: 3.2-3.8 L/day.</b> Warm jeera or ajwain water in the morning supports clean digestion.</li>
-          <li><b>MATADOR diet breaks:</b> Run 4&ndash;6 weeks on deficit then 1 week at maintenance (~2,550&ndash;2,700
+          <li><b>MATADOR diet breaks (planned maintenance week):</b> Run 4&ndash;6 weeks on deficit then 1 week at maintenance (~2,550&ndash;2,700
             kcal) or a weekly refeed to keep metabolism and training drive responsive.</li>
           <li><b>Recalculate every 4-6 weeks.</b> Re-check energy expenditure as weight and training volume evolve.</li>
         </ul>
@@ -1155,100 +1155,100 @@
     const days = {
       1: {
         theme: "Day 1 &mdash; Desi Street &amp; High Protein",
-        total: "~101g protein &middot; ~1,680 kcal",
+        total: "~101g protein &middot; ~1,665 kcal",
         swap: "Stuffed paneer cheelas + Amritsari rajma + paneer bhurji",
         meals: [
-          ["Wake-up", "Warm ginger-tulsi water (soothing morning infusion)", "0g", "0 kcal"],
-          ["Breakfast", "Stuffed paneer cheelas \u00d72 (60g besan batter, 80g spiced low-fat paneer, carrots) + mint chutney", "25g", "380 kcal"],
-          ["Mid-Morning", "Roasted bhuna chana (30g) + 1 seasonal orange / sweet lime (Vitamin C iron booster)", "7g", "160 kcal"],
-          ["Lunch", "2 multigrain phulkas + Amritsari rajma (1.5 cup, hing+cumin+ginger) + cucumber-carrot salad with lemon + 100g curd", "24g", "460 kcal"],
-          ["Evening", "Steamed warm moong sprouts chaat (1 cup, cumin-turmeric, onions, tomatoes, lemon, 1 tsp flaxseed) + warm ginger-tulsi infusion (space tea 45-60m)", "12g", "180 kcal"],
-          ["Dinner (7:30pm)", "Paneer bhurji (120g low-fat paneer, mustard oil, capsicum-onion-tomato) + 1 missi roti + warm lauki soup", "28g", "390 kcal"],
-          ["Evening (~8:45pm)", "Warm golden haldi milk with a pinch of black pepper and cinnamon (150ml; 60-90m pre-sleep)", "5g", "110 kcal"]
+          ["Wake-up (07:00)", "Warm ginger-tulsi water (soothing morning infusion)", "0g", "0 kcal"],
+          ["Breakfast (08:15)", "Stuffed paneer cheelas \u00d72 (60g besan batter, 80g spiced low-fat paneer, carrots) + mint chutney", "25g", "380 kcal"],
+          ["Mid-Morning (11:30)", "Roasted bhuna chana (30g) + 1 seasonal orange / sweet lime (Vitamin C iron booster)", "7g", "160 kcal"],
+          ["Lunch (13:30)", "2 multigrain phulkas + Amritsari rajma (1.5 cup, hing+cumin+ginger) + cucumber-carrot salad with lemon + 100g curd", "24g", "460 kcal"],
+          ["Evening (17:15)", "Steamed warm moong sprouts chaat (1 cup, cumin-turmeric, onions, tomatoes, lemon, 1 tsp flaxseed + 2 walnut halves) + warm ginger-tulsi infusion (space tea 45-60m)", "12g", "180 kcal"],
+          ["Dinner (19:15)", "Paneer bhurji (120g low-fat paneer, mustard oil, capsicum-onion-tomato) + 1 missi roti + warm lauki soup", "28g", "390 kcal"],
+          ["Wind-Down (20:30–21:00)", "Warm golden haldi milk with a pinch of black pepper and cinnamon (150ml; 60-90m pre-sleep)", "5g", "95 kcal"]
         ]
       },
       2: {
         theme: "Day 2 &mdash; Nitrate &amp; Stamina Boost Day",
-        total: "~95g protein &middot; ~1,650 kcal",
+        total: "~95g protein &middot; ~1,645 kcal",
         swap: "Nitrate/stamina day &mdash; sattu jaljeera cooler + grilled paneer platter",
         meals: [
-          ["Wake-up", "Warm water with a pinch of cinnamon and crushed ginger", "0g", "0 kcal"],
-          ["Breakfast", "Savory high-protein daliya (40g daliya, peas, carrots, beans, 60g paneer cubes) + 15g pumpkin seeds", "21g", "370 kcal"],
-          ["Mid-Morning", "Sattu jaljeera cooler (25g roasted chana sattu in water with lemon, mint, roasted cumin, black salt)", "7g", "120 kcal"],
-          ["Lunch", "2 jowar/bajra rotis + tari-wali kala chana (1.5 cup, tomatoes, garlic, ginger, ajwain) + steamed beet-carrot salad with lemon", "22g", "470 kcal"],
-          ["Evening", "Roasted spiced makhana (25g) + 20g roasted chana + thin spiced chaas", "8g", "180 kcal"],
-          ["Dinner (7:30pm)", "Grilled paneer &amp; veggie platter (130g paneer cubes, heat-set hung curd marinade, ajwain, kasuri methi) + 1 phulka + moong soup", "32g", "410 kcal"],
-          ["Evening (~8:45pm)", "Warm nutmeg-cinnamon milk (150ml; 60-90m pre-sleep)", "5g", "100 kcal"]
+          ["Wake-up (07:00)", "Warm water with a pinch of cinnamon and crushed ginger", "0g", "0 kcal"],
+          ["Breakfast (08:15)", "Savory high-protein daliya (40g daliya, peas, carrots, beans, 60g paneer cubes) + 15g pumpkin seeds + 1 tsp ground flaxseed", "21g", "370 kcal"],
+          ["Mid-Morning (11:30)", "Sattu jaljeera cooler (25g roasted chana sattu in water with lemon, mint, roasted cumin, black salt) + 2 walnut halves", "7g", "120 kcal"],
+          ["Lunch (13:30)", "2 jowar/bajra rotis + tari-wali kala chana (1.5 cup, tomatoes, garlic, ginger, ajwain) + steamed beet-carrot salad with lemon", "22g", "470 kcal"],
+          ["Evening (17:15)", "Roasted spiced makhana (25g) + 20g roasted chana + thin spiced chaas", "8g", "180 kcal"],
+          ["Dinner (19:15)", "Grilled paneer &amp; veggie platter (130g paneer cubes, heat-set hung curd marinade, ajwain, kasuri methi) + 1 phulka + moong soup", "32g", "410 kcal"],
+          ["Wind-Down (20:30–21:00)", "Warm nutmeg-cinnamon milk (tiny pinch jaiphal, 150ml; 60-90m pre-sleep)", "5g", "95 kcal"]
         ]
       },
       3: {
         theme: "Day 3 &mdash; South Indian Light &amp; Digestive Reset",
-        total: "~93g protein &middot; ~1,630 kcal",
+        total: "~93g protein &middot; ~1,625 kcal",
         swap: "Antioxidant day &mdash; steamed moong idlis + sambar + paneer quinoa pulao",
         meals: [
-          ["Wake-up", "Warm ajwain-jeera water (light digestive start)", "0g", "0 kcal"],
-          ["Breakfast", "Steamed moong dal &amp; vegetable idlis \u00d73 + hot vegetable sambar (1.5 cup) + 1 tbsp fresh coconut-mint chutney", "22g", "380 kcal"],
-          ["Mid-Morning", "1 medium fresh guava with black salt + 5 soaked almonds and 2 walnuts", "4g", "150 kcal"],
-          ["Lunch", "2 phulkas + yellow moong dal tadka (1.5 cup, garlic, jeera, hing) + palak bhurji (with lemon) + 100g curd (binds oxalates)", "24g", "450 kcal"],
-          ["Evening", "Warm boiled sweet corn and peanut chaat (15g peanuts, 40g corn, onions, green chili, lemon) + green tea", "8g", "170 kcal"],
-          ["Dinner (7:30pm)", "Paneer quinoa pulao (110g pan-seared paneer cubes, 40g dry-measured quinoa, mixed veggies) + warm clear tomato-coriander soup", "30g", "380 kcal"],
-          ["Evening (~8:45pm)", "Warm turmeric milk with a pinch of crushed black pepper (150ml; 60-90m pre-sleep)", "5g", "100 kcal"]
+          ["Wake-up (07:00)", "Warm ajwain-jeera water (light digestive start)", "0g", "0 kcal"],
+          ["Breakfast (08:15)", "Steamed moong dal &amp; vegetable idlis \u00d73 + hot vegetable sambar (1.5 cup) + 1 tbsp fresh coconut-mint chutney", "22g", "380 kcal"],
+          ["Mid-Morning (11:30)", "1 medium fresh guava with black salt + 5 soaked almonds, 2 walnuts and 1 tsp ground flaxseed", "4g", "150 kcal"],
+          ["Lunch (13:30)", "2 phulkas + yellow moong dal tadka (1.5 cup, garlic, jeera, hing) + palak bhurji (with lemon) + 100g curd (binds oxalates)", "24g", "450 kcal"],
+          ["Evening (17:15)", "Warm boiled sweet corn and peanut chaat (15g peanuts, 40g corn, onions, green chili, lemon) + warm ginger-tulsi infusion (space tea 45-60m)", "8g", "170 kcal"],
+          ["Dinner (19:15)", "Paneer quinoa pulao (110g pan-seared paneer cubes, 40g dry-measured quinoa, mixed veggies) + warm clear tomato-coriander soup", "30g", "380 kcal"],
+          ["Wind-Down (20:30–21:00)", "Warm turmeric milk with a pinch of crushed black pepper (150ml; 60-90m pre-sleep)", "5g", "95 kcal"]
         ]
       },
       4: {
         theme: "Day 4 &mdash; Spiced Botanical &amp; Iron Day",
-        total: "~97g protein &middot; ~1,660 kcal",
+        total: "~97g protein &middot; ~1,645 kcal",
         swap: "Besan-methi cheela + lobia curry + homestyle palak paneer",
         meals: [
-          ["Wake-up", "Warm tulsi-ginger-black pepper infusion", "0g", "0 kcal"],
-          ["Breakfast", "Besan-methi cheelas \u00d72 (with fresh fenugreek leaves and ajwain) + 60g paneer + tomato-garlic chutney", "24g", "380 kcal"],
-          ["Mid-Morning", "1 bowl fresh pomegranate or apple + 20g roasted bhuna chana", "6g", "160 kcal"],
-          ["Lunch", "2 phulkas + lobia curry (1.5 cup, black-eyed peas, ginger, cumin, tomatoes) + dry methi-gajar + cucumber-radish salad", "22g", "460 kcal"],
-          ["Evening", "Spiced sattu drink (25g sattu with lemon juice, mint, black pepper, rock salt) + 15g pumpkin seeds", "10g", "160 kcal"],
-          ["Dinner (7:30pm)", "Homestyle palak paneer (130g low-fat paneer, blanched spinach gravy, garlic, ginger, kasuri methi) + 1 phulka + veg broth", "30g", "390 kcal"],
-          ["Evening (~8:45pm)", "Warm golden haldi milk (150ml; 60-90m pre-sleep)", "5g", "110 kcal"]
+          ["Wake-up (07:00)", "Warm tulsi-ginger-black pepper infusion", "0g", "0 kcal"],
+          ["Breakfast (08:15)", "Besan-methi cheelas \u00d72 (with fresh fenugreek leaves and ajwain) + 60g paneer + tomato-garlic chutney + 1 tsp ground flaxseed", "24g", "380 kcal"],
+          ["Mid-Morning (11:30)", "1 bowl fresh pomegranate or apple + 20g roasted bhuna chana + 2 walnut halves", "6g", "160 kcal"],
+          ["Lunch (13:30)", "2 phulkas + lobia curry (1.5 cup, black-eyed peas, ginger, cumin, tomatoes) + dry methi-gajar + cucumber-radish salad", "22g", "460 kcal"],
+          ["Evening (17:15)", "Spiced sattu drink (25g sattu with lemon juice, mint, black pepper, rock salt) + 15g pumpkin seeds", "10g", "160 kcal"],
+          ["Dinner (19:15)", "Homestyle palak paneer (130g low-fat paneer, blanched spinach gravy, garlic, ginger, kasuri methi) + 1 phulka + veg broth", "30g", "390 kcal"],
+          ["Wind-Down (20:30–21:00)", "Warm golden haldi milk (150ml; 60-90m pre-sleep)", "5g", "95 kcal"]
         ]
       },
       5: {
         theme: "Day 5 &mdash; Haryana Desi Millets &amp; Fiber",
-        total: "~99g protein &middot; ~1,670 kcal",
+        total: "~99g protein &middot; ~1,665 kcal",
         swap: "Bajra rotis + panchmel mixed dal + paneer bhurji &amp; daliya khichdi",
         meals: [
-          ["Wake-up", "Warm lemon-ginger water", "0g", "0 kcal"],
-          ["Breakfast", "Spiced paneer bhurji (110g paneer, onions, capsicum; omit sour tomato with curd if acidity flares) + 1 multigrain roti + 100g curd", "27g", "400 kcal"],
-          ["Mid-Morning", "1 seasonal orange or pear + 15g roasted sunflower and pumpkin seeds", "5g", "150 kcal"],
-          ["Lunch", "2 bajra/jowar rotis + panchmel mixed dal (1.5 cup, moong, masoor, chana, arhar with hing) + bhindi masala + raw salad", "25g", "480 kcal"],
-          ["Evening", "Steamed warm chana chaat (60g boiled chickpeas, onions, tomatoes, coriander, lemon) + thin spiced chaas", "10g", "170 kcal"],
-          ["Dinner (7:30pm)", "Comfort daliya khichdi (broken wheat, yellow moong dal, carrots, peas) + 70g grilled paneer tikka cubes", "27g", "370 kcal"],
-          ["Evening (~8:45pm)", "Warm milk with a pinch of nutmeg and black pepper (150ml; 60-90m pre-sleep)", "5g", "100 kcal"]
+          ["Wake-up (07:00)", "Warm lemon-ginger water", "0g", "0 kcal"],
+          ["Breakfast (08:15)", "Spiced paneer bhurji (110g paneer, onions, capsicum; omit sour tomato with curd if acidity flares) + 1 multigrain roti + 100g curd", "27g", "400 kcal"],
+          ["Mid-Morning (11:30)", "1 seasonal orange or pear + 15g roasted sunflower/pumpkin seeds + 1 tsp ground flaxseed + 2 walnut halves", "5g", "150 kcal"],
+          ["Lunch (13:30)", "2 bajra/jowar rotis + panchmel mixed dal (1.5 cup, moong, masoor, chana, arhar with hing) + bhindi masala + raw salad", "25g", "480 kcal"],
+          ["Evening (17:15)", "Steamed warm chana chaat (60g boiled chickpeas, onions, tomatoes, coriander, lemon) + thin spiced chaas", "10g", "170 kcal"],
+          ["Dinner (19:15)", "Comfort daliya khichdi (broken wheat, yellow moong dal, carrots, peas) + 70g grilled paneer tikka cubes", "27g", "370 kcal"],
+          ["Wind-Down (20:30–21:00)", "Warm milk with a tiny pinch of nutmeg and black pepper (150ml; 60-90m pre-sleep)", "5g", "95 kcal"]
         ]
       },
       6: {
         theme: "Day 6 &mdash; Tandoori Feast &amp; Chaat Day",
-        total: "~96g protein &middot; ~1,650 kcal",
+        total: "~96g protein &middot; ~1,645 kcal",
         swap: "Moong dal cheela + pindi chole + tandoori paneer tikka platter",
         meals: [
-          ["Wake-up", "Warm ajwain water", "0g", "0 kcal"],
-          ["Breakfast", "High-protein moong dal cheela (soaked yellow moong batter, 70g grated paneer, coriander) + mint chutney", "25g", "380 kcal"],
-          ["Mid-Morning", "1 bowl fresh papaya (digestive enzymes) + 25g roasted bhuna chana", "7g", "160 kcal"],
-          ["Lunch", "2 phulkas + pindi chole (1.5 cup, slow-cooked with dried amla, anardana, dried ginger, hing) + fresh ginger juliennes with lemon + 100g curd", "23g", "470 kcal"],
-          ["Evening", "Roasted spiced makhana (25g) + warm ginger-tulsi green tea", "4g", "130 kcal"],
-          ["Dinner (7:30pm)", "Tandoori paneer tikka platter (130g paneer, heat-set hung curd marinade, tandoori masala) + 1 missi roti + warm sauteed greens", "32g", "410 kcal"],
-          ["Evening (~8:45pm)", "Warm cinnamon haldi milk (150ml; 60-90m pre-sleep)", "5g", "100 kcal"]
+          ["Wake-up (07:00)", "Warm ajwain water", "0g", "0 kcal"],
+          ["Breakfast (08:15)", "High-protein moong dal cheela (soaked yellow moong batter, 70g grated paneer, coriander) + mint chutney + 1 tsp ground flaxseed", "25g", "380 kcal"],
+          ["Mid-Morning (11:30)", "1 bowl fresh papaya (digestive enzymes) + 25g roasted bhuna chana + 2 walnut halves", "7g", "160 kcal"],
+          ["Lunch (13:30)", "2 phulkas + pindi chole (1.5 cup, slow-cooked with dried amla, anardana, dried ginger, hing) + fresh ginger juliennes with lemon + 100g curd", "23g", "470 kcal"],
+          ["Evening (17:15)", "Roasted spiced makhana (25g) + warm ginger-tulsi green tea", "4g", "130 kcal"],
+          ["Dinner (19:15)", "Tandoori paneer tikka platter (130g paneer, heat-set hung curd marinade, tandoori masala) + 1 missi roti + warm sauteed greens", "32g", "410 kcal"],
+          ["Wind-Down (20:30–21:00)", "Warm cinnamon haldi milk (150ml; 60-90m pre-sleep)", "5g", "95 kcal"]
         ]
       },
       7: {
         theme: "Day 7 &mdash; Sunday Comfort &amp; Respiratory Reset",
-        total: "~93g protein &middot; ~1,630 kcal",
+        total: "~93g protein &middot; ~1,625 kcal",
         swap: "Savory poha with paneer + classic rajma-chawal + lauki-chana dal",
         meals: [
-          ["Wake-up", "Warm ginger-honey-lemon water (honey stirred into lukewarm water)", "0g", "0 kcal"],
-          ["Breakfast", "Savory vegetable poha (with peas, carrots, mustard seeds, curry leaves) + 15g peanuts + 60g pan-seared paneer cubes", "19g", "380 kcal"],
-          ["Mid-Morning", "Sattu jaljeera cooler (25g sattu in room-temp water with lemon, mint, black salt) + 4 soaked almonds", "8g", "140 kcal"],
-          ["Lunch", "Sunday classic rajma-chawal (1 cup steamed Basmati rice, 1.5 cup homestyle rajma with hing) + cucumber-carrot-tomato salad + plain roasted moong papad", "22g", "470 kcal"],
-          ["Evening", "Steamed warm moong sprouts (1 cup, black salt, lemon, roasted cumin) + thin spiced chaas", "12g", "170 kcal"],
-          ["Dinner (7:30pm)", "Light lauki-chana dal (1.5 cup) + 1 warm phulka + 60g sauteed paneer cubes in dal", "27g", "370 kcal"],
-          ["Evening (~8:45pm)", "Warm golden haldi milk with a pinch of crushed black pepper (150ml; 60-90m pre-sleep)", "5g", "100 kcal"]
+          ["Wake-up (07:00)", "Warm ginger-honey-lemon water (honey stirred into lukewarm water)", "0g", "0 kcal"],
+          ["Breakfast (08:15)", "Savory vegetable poha (with peas, carrots, mustard seeds, curry leaves) + 15g peanuts + 60g pan-seared paneer cubes", "19g", "380 kcal"],
+          ["Mid-Morning (11:30)", "Sattu jaljeera cooler (25g sattu in room-temp water with lemon, mint, black salt) + 4 soaked almonds, 2 walnuts and 1 tsp flaxseed", "8g", "140 kcal"],
+          ["Lunch (13:30)", "Sunday classic rajma-chawal (1 cup steamed Basmati rice, 1.5 cup homestyle rajma with hing) + cucumber-carrot-tomato salad + plain roasted moong papad", "22g", "470 kcal"],
+          ["Evening (17:15)", "Steamed warm moong sprouts (1 cup, black salt, lemon, roasted cumin) + thin spiced chaas", "12g", "170 kcal"],
+          ["Dinner (19:15)", "Light lauki-chana dal (1.5 cup) + 1 warm phulka + 60g sauteed paneer cubes in dal", "27g", "370 kcal"],
+          ["Wind-Down (20:30–21:00)", "Warm golden haldi milk with a pinch of crushed black pepper (150ml; 60-90m pre-sleep)", "5g", "95 kcal"]
         ]
       }
     };
